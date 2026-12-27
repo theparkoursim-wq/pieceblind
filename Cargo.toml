@@ -1,0 +1,18 @@
+[package]
+name = "pieceblind"
+version = "0.1.0"
+edition = "2021"
+description = "Chess for cameras: follows a real game seeing only white, black or empty squares, then finds the best move."
+license = "MIT"
+repository = "https://github.com/theparkoursim-wq/pieceblind"
+keywords = ["chess", "computer-vision", "uci", "wasm", "board-game"]
+categories = ["games", "computer-vision", "wasm"]
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

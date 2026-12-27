@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pieceblind: chess for a camera that only sees white and black</title>
+<meta name="description" content="Point a camera at a chessboard. pieceblind sees only white, black or empty squares, works out every move, and finds the best one. Free, open source, runs in your browser.">
+<meta property="og:title" content="pieceblind: chess for a camera that only sees white and black">
+<meta property="og:description" content="It cannot tell a queen from a pawn. It follows the whole game anyway.">
+<meta property="og:image" content="https://theparkoursim-wq.github.io/pieceblind/screenshot.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23fbe1d1'/><circle cx='11' cy='16' r='6' fill='white' stroke='%2317191c' stroke-width='1.5'/><circle cx='22' cy='16' r='6' fill='%2317191c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="#top">pieceblind</a>
+  <nav>
+    <button id="language" class="quiet" lang="es">Español</button>
+    <a class="button" href="https://github.com/theparkoursim-wq/pieceblind">Code on GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="intro">
+  <h1 data-t="title">It can’t tell a queen from a pawn. <em>It follows the whole game anyway.</em></h1>
+  <p class="lead" data-t="lead">A chess engine for cameras. All it gets from the picture is white, black or empty, 64 times. The rules of chess do the rest.</p>
+  </div>
+
+  <div class="bar" role="group" aria-label="Source">
+    <button data-demo="opera" class="on" data-t="opera">Watch a famous game</button>
+    <button data-demo="premove" data-t="premove">Five premoves, always mate</button>
+    <button data-demo="play" data-t="play">Play it with counters</button>
+    <button data-demo="camera" data-t="camera">Use my camera</button>
+  </div>
+
+  <div class="stage">
+    <figure class="camera">
+      <figcaption><b data-t="see">The camera</b> <span id="source"></span></figcaption>
+      <div class="picture"><canvas id="picture" width="640" height="480"></canvas><video id="video" playsinline muted hidden></video></div>
+      <div id="setup" hidden>
+        <p id="setup-text"></p>
+        <button id="learn" class="button" disabled data-t="learn">Learn this board</button>
+        <button id="again" class="quiet" data-t="again">Mark the corners again</button>
+      </div>
+    </figure>
+    <figure class="dots">
+      <figcaption><b data-t="gets">All it gets</b></figcaption>
+      <div id="dots" role="img" aria-label="White, black or empty for each square"></div>
+    </figure>
+    <figure class="game">
+      <figcaption><b data-t="knows">What it works out</b> <span id="score"></span></figcaption>
+      <div class="board"><div id="board" role="img" aria-label="The position"></div><svg id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
+    </figure>
+  </div>
+
+  <div class="under">
+    <p id="news" role="status"></p>
+    <div id="advice"></div>
+    <ol id="moves" aria-label="Moves"></ol>
+    <div class="actions">
+      <button id="copy" class="quiet" data-t="copy">Copy the game (PGN)</button>
+      <span id="promote" hidden><span data-t="became">The pawn became a</span>
+        <button data-promo="5" data-t="queen">queen</button><button data-promo="4" data-t="rook">rook</button><button data-promo="3" data-t="bishop">bishop</button><button data-promo="2" data-t="knight">knight</button></span>
+    </div>
+  </div>
+
+  <section class="how">
+    <div>
+      <h2 data-t="h1">The colours name the move</h2>
+      <p data-t="p1">A move takes one colour off a square and puts it on another. Those two squares name the move. Castling is the only move that shifts two pieces of a colour. What a pawn became is the one thing colours can’t say, so it assumes a queen until something disagrees.</p>
+    </div>
+    <div>
+      <h2 data-t="h2">Doubt is allowed</h2>
+      <p data-t="p2">If the camera misses a move, several games may fit the picture. It keeps them all and drops each one when a later picture contradicts it. In tests that showed it only every second move of 40 games, it named the right position 1707 times out of 1707. With every third move, 1071 of 1128.</p>
+    </div>
+    <div>
+      <h2 data-t="h3">Premoves that can’t miss</h2>
+      <p data-t="p3">A normal mate in five needs an answer to every defence. This engine also looks for a fixed list of moves that gives mate whatever the other side plays. When there is one, the board shows it as 1, 2, 3, 4, 5.</p>
+    </div>
+  </section>
+
+  <p class="fair" data-t="fair">Made for study, for recording your games and for playing against the computer on a real board. Asking an engine for moves in a game against someone who hasn’t agreed to it is cheating. The picture never leaves your device.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -74,6 +74,8 @@ assert_eq!(tracker.best().moves[0].uci(), "g1f3");
 
 `Tracker` works for any type that implements the `Game` trait, so other board games can use it too.
 
+**The chess set** on the page was modelled in Blender by [`art/pieces.py`](art/pieces.py). [`art/pieces.glb`](art/pieces.glb) holds all six pieces, free to use.
+
 **Hunt for premove mates:** `cargo run --release --example hunt -- KRRkp 5 20`
 
 ## What to know first
